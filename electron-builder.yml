@@ -1,0 +1,59 @@
+appId: cu.lgaveta.pos
+productName: "L'GaVeta"
+directories:
+  output: release
+  buildResources: build
+
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - package.json
+  - build/icon.ico
+  - "!node_modules/@capacitor/**"
+  - "!node_modules/@capacitor-community/**"
+  - "!node_modules/jeep-sqlite/**"
+  - "!**/*.map"
+  - "!**/*.md"
+  - "!**/test/**"
+  - "!**/tests/**"
+
+asar: true
+asarUnpack:
+  - node_modules/better-sqlite3/**/*
+npmRebuild: true
+compression: maximum
+electronLanguages:
+  - es
+  - en-US
+artifactName: LGaVeta-${version}-${os}-${arch}.${ext}
+
+win:
+  icon: build/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+
+mac:
+  target:
+    - dmg
+  category: public.app-category.business
+  icon: build/icon.ico
+
+linux:
+  target:
+    - AppImage
+  category: Office
+  icon: build/icon.ico
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: "L'GaVeta"
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  installerHeaderIcon: build/icon.ico
+
+publish: null
